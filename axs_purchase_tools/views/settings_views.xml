@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_axs_purchase_tools" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.axs.purchase.tools</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="purchase.res_config_settings_view_form_purchase"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@data-key='purchase']" position="inside">
+                <h2>Purchase Tools by AXSync</h2>
+<div class="row mt16 o_settings_container" name="axs_purchase_tools_orders">
+                    <div class="col-12 col-lg-6 o_setting_box" id="axs_po_split"><div class="o_setting_left_pane"><field name="axs_po_split_reduce_source"/></div><div class="o_setting_right_pane"><label for="axs_po_split_reduce_source"/><div class="text-muted">Remove the quantity moved by Split RFQ from the original order</div></div></div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="axs_po_history"><div class="o_setting_right_pane"><span class="o_form_label">Reorder History</span><div class="text-muted">Confirmed orders of the vendor shown by Order History</div><div class="content-group"><div class="mt-2"><field name="axs_po_history_limit"/></div></div></div></div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="axs_po_price_history"><div class="o_setting_right_pane"><span class="o_form_label">Purchase Price History</span><div class="text-muted">Lines shown on the product, and the orders they come from</div><div class="content-group"><div class="mt-2"><div class="mt-2">
+                            <field name="axs_po_price_history_limit" class="o_light_label"/>
+                            <field name="axs_po_price_history_states" class="o_light_label"/>
+                        </div></div></div></div></div>
+                    <!-- axs:discount16 -->
+                    <div class="col-12 col-lg-6 o_setting_box" id="axs_po_discount"><div class="o_setting_left_pane"><field name="axs_tool_discount"/></div><div class="o_setting_right_pane"><label for="axs_tool_discount"/><div class="text-muted">Discount (%) on purchase order lines, carried to vendor bills and printed</div></div></div>
+                    <!-- /axs:discount16 -->
+                    <div class="col-12 col-lg-6 o_setting_box" id="axs_po_signature"><div class="o_setting_left_pane"><field name="axs_po_signature"/></div><div class="o_setting_right_pane"><label for="axs_po_signature"/><div class="text-muted">Sign purchase orders and print the signature</div></div></div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="axs_po_revision_chatter"><div class="o_setting_left_pane"><field name="axs_po_revision_chatter"/></div><div class="o_setting_right_pane"><label for="axs_po_revision_chatter"/><div class="text-muted">Copy the chatter of the cancelled order to its revision</div></div></div>
+                </div>
+                <h2>Purchase Tools: Access for All Purchase Users</h2>
+<div class="row mt16 o_settings_container" name="axs_purchase_tools_access">
+                    <div class="col-12 col-lg-6 o_setting_box" id="axs_po_import"><div class="o_setting_left_pane"><field name="axs_tool_import"/></div><div class="o_setting_right_pane"><label for="axs_tool_import"/><div class="text-muted">Import orders and order lines from CSV or Excel files</div></div></div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="axs_po_archive"><div class="o_setting_left_pane"><field name="axs_tool_archive"/></div><div class="o_setting_right_pane"><label for="axs_tool_archive"/><div class="text-muted">Archive and restore purchase orders</div></div></div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="axs_po_cancel"><div class="o_setting_left_pane"><field name="axs_tool_cancel"/></div><div class="o_setting_right_pane"><label for="axs_tool_cancel"/><div class="text-muted">Cancel orders with their bills, reset to draft or delete</div></div></div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="axs_po_revision"><div class="o_setting_left_pane"><field name="axs_tool_revision"/></div><div class="o_setting_right_pane"><label for="axs_tool_revision"/><div class="text-muted">Create a revision of a cancelled order</div></div></div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="axs_po_document"><div class="o_setting_left_pane"><field name="axs_tool_document"/></div><div class="o_setting_right_pane"><label for="axs_tool_document"/><div class="text-muted">Attach documents with expiry reminders to orders</div></div></div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="axs_po_receipt"><div class="o_setting_left_pane"><field name="axs_tool_receipt"/></div><div class="o_setting_right_pane"><label for="axs_tool_receipt"/><div class="text-muted">Print compact receipts of RFQs and purchase orders</div></div></div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="axs_po_whatsapp"><div class="o_setting_left_pane"><field name="axs_tool_whatsapp"/></div><div class="o_setting_right_pane"><label for="axs_tool_whatsapp"/><div class="text-muted">Send orders and messages with WhatsApp</div><div class="mt-2" attrs="{'invisible': [('axs_tool_whatsapp', '=', False)]}">
+                            <field name="axs_po_whatsapp_report_url"/>
+                            <label for="axs_po_whatsapp_report_url" class="o_light_label"/>
+                        </div></div></div>
+                </div>
+                <h2>Purchase Tools: Followers and Documents</h2>
+<div class="row mt16 o_settings_container" name="axs_purchase_tools_followers">
+                    <div class="col-12 col-lg-6 o_setting_box" id="axs_po_no_follow_vendor_confirm"><div class="o_setting_left_pane"><field name="axs_po_no_follow_vendor_confirm"/></div><div class="o_setting_right_pane"><label for="axs_po_no_follow_vendor_confirm"/><div class="text-muted">The vendor is not added as follower when the order is confirmed</div></div></div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="axs_po_no_follow_vendor_send"><div class="o_setting_left_pane"><field name="axs_po_no_follow_vendor_send"/></div><div class="o_setting_right_pane"><label for="axs_po_no_follow_vendor_send"/><div class="text-muted">The vendor is not added as follower when the RFQ is sent by email</div></div></div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="axs_po_no_follow_user"><div class="o_setting_left_pane"><field name="axs_po_no_follow_user"/></div><div class="o_setting_right_pane"><label for="axs_po_no_follow_user"/><div class="text-muted">The purchase representative is not added as follower when assigned</div></div></div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="axs_po_doc_notify"><div class="o_setting_right_pane"><span class="o_form_label">Document Expiry Notice</span><div class="text-muted">Days before the expiry date to send the notice (0 sends it on the date)</div><div class="content-group"><div class="mt-2"><field name="axs_po_doc_notify_days"/></div></div></div></div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="axs_po_search_fields"><div class="o_setting_right_pane"><span class="o_form_label">Product Search Fields</span><div class="text-muted">Product fields offered by Select Products (empty: name, internal reference, barcode, category)</div><div class="content-group"><div class="mt-2"><field name="axs_po_search_field_ids" widget="many2many_tags" options="{'no_create': True}"/></div></div></div></div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

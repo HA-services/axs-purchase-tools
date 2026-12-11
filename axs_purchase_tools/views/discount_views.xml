@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Odoo 16 only: discount on purchase lines -->
+    <record id="purchase_order_form_axs_discount" model="ir.ui.view">
+        <field name="name">purchase.order.form.axs.discount</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/tree/field[@name='price_unit']" position="after">
+                <field name="discount" string="Disc.%" groups="axs_purchase_tools.group_axs_po_discount"
+                       optional="show" attrs="{'readonly': [('qty_invoiced', '!=', 0)]}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <template id="report_purchaseorder_document_axs_discount" inherit_id="purchase.report_purchaseorder_document">
+        <xpath expr="//th[@name='th_price_unit']" position="after">
+            <th name="th_axs_discount" class="text-end" t-if="any(l.discount for l in o.order_line)">
+                <strong>Disc.%</strong>
+            </th>
+        </xpath>
+        <xpath expr="//span[@t-field='line.price_unit']/.." position="after">
+            <td class="text-end" t-if="any(l.discount for l in o.order_line)">
+                <span t-field="line.discount"/>
+            </td>
+        </xpath>
+    </template>
+</odoo>
