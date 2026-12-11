@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_axs_purchase_tools" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.axs.purchase.tools</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="purchase.res_config_settings_view_form_purchase"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='purchase']" position="inside">
+                <block title="Purchase Tools by AXSync" name="axs_purchase_tools_orders">
+                    <setting id="axs_po_split" help="Remove the quantity moved by Split RFQ from the original order">
+                        <field name="axs_po_split_reduce_source"/>
+                    </setting>
+                    <setting id="axs_po_history" string="Reorder History" help="Confirmed orders of the vendor shown by Order History">
+                        <field name="axs_po_history_limit"/>
+                    </setting>
+                    <setting id="axs_po_price_history" string="Purchase Price History" help="Lines shown on the product, and the orders they come from">
+                        <div class="mt-2">
+                            <field name="axs_po_price_history_limit" class="o_light_label"/>
+                            <field name="axs_po_price_history_states" class="o_light_label"/>
+                        </div>
+                    </setting>
+                    <setting id="axs_po_signature" help="Sign purchase orders and print the signature">
+                        <field name="axs_po_signature"/>
+                    </setting>
+                    <setting id="axs_po_revision_chatter" help="Copy the chatter of the cancelled order to its revision">
+                        <field name="axs_po_revision_chatter"/>
+                    </setting>
+                </block>
+                <block title="Purchase Tools: Access for All Purchase Users" name="axs_purchase_tools_access">
+                    <setting id="axs_po_import" help="Import orders and order lines from CSV or Excel files">
+                        <field name="axs_tool_import"/>
+                    </setting>
+                    <setting id="axs_po_archive" help="Archive and restore purchase orders">
+                        <field name="axs_tool_archive"/>
+                    </setting>
+                    <setting id="axs_po_cancel" help="Cancel orders with their bills, reset to draft or delete">
+                        <field name="axs_tool_cancel"/>
+                    </setting>
+                    <setting id="axs_po_revision" help="Create a revision of a cancelled order">
+                        <field name="axs_tool_revision"/>
+                    </setting>
+                    <setting id="axs_po_document" help="Attach documents with expiry reminders to orders">
+                        <field name="axs_tool_document"/>
+                    </setting>
+                    <setting id="axs_po_receipt" help="Print compact receipts of RFQs and purchase orders">
+                        <field name="axs_tool_receipt"/>
+                    </setting>
+                    <setting id="axs_po_whatsapp" help="Send orders and messages with WhatsApp">
+                        <field name="axs_tool_whatsapp"/>
+                        <div class="mt-2" invisible="not axs_tool_whatsapp">
+                            <field name="axs_po_whatsapp_report_url"/>
+                            <label for="axs_po_whatsapp_report_url" class="o_light_label"/>
+                        </div>
+                    </setting>
+                </block>
+                <block title="Purchase Tools: Followers and Documents" name="axs_purchase_tools_followers">
+                    <setting id="axs_po_no_follow_vendor_confirm" help="The vendor is not added as follower when the order is confirmed">
+                        <field name="axs_po_no_follow_vendor_confirm"/>
+                    </setting>
+                    <setting id="axs_po_no_follow_vendor_send" help="The vendor is not added as follower when the RFQ is sent by email">
+                        <field name="axs_po_no_follow_vendor_send"/>
+                    </setting>
+                    <setting id="axs_po_no_follow_user" help="The purchase representative is not added as follower when assigned">
+                        <field name="axs_po_no_follow_user"/>
+                    </setting>
+                    <setting id="axs_po_doc_notify" string="Document Expiry Notice" help="Days before the expiry date to send the notice (0 sends it on the date)">
+                        <field name="axs_po_doc_notify_days"/>
+                    </setting>
+                    <setting id="axs_po_search_fields" string="Product Search Fields" help="Product fields offered by Select Products (empty: name, internal reference, barcode, category)">
+                        <field name="axs_po_search_field_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ir_cron_axs_document_expiry" model="ir.cron">
+        <field name="name">Purchase Tools: document expiry notices</field>
+        <field name="model_id" ref="model_axs_purchase_document"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_notify_expiry()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="mail_template_document_expiry" model="mail.template">
+        <field name="name">Purchase Document: Expiry Notice</field>
+        <field name="model_id" ref="model_axs_purchase_document"/>
+        <field name="subject">Document {{ object.name }} of {{ object.order_id.name }} expires on {{ object.expiry_date }}</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="margin: 0; padding: 0;">
+    <p>Hello,</p>
+    <p>The document <strong t-out="object.name or ''">Certificate</strong> attached to purchase order
+        <strong t-out="object.order_id.name or ''">P00012</strong>
+        (<t t-out="object.order_id.partner_id.name or ''">Vendor</t>) expires on
+        <strong t-out="object.expiry_date or ''">2026-01-31</strong>.</p>
+    <p t-if="object.note" t-out="object.note or ''">Note</p>
+    <p>Please renew or replace it in time.</p>
+    <p>Best regards,<br/><t t-out="object.company_id.name or ''">Company</t></p>
+</div>
+        </field>
+    </record>
+</odoo>

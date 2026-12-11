@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_form_axs_tools" model="ir.ui.view">
+        <field name="name">purchase.order.form.axs.tools</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_axs_whatsapp" type="object" string="Send by WhatsApp"
+                        groups="axs_purchase_tools.group_axs_po_whatsapp" invisible="state == 'cancel'"/>
+                <button name="action_axs_cancel_wizard" type="object" string="Cancel..." data-hotkey="shift+x"
+                        groups="axs_purchase_tools.group_axs_po_cancel" invisible="state == 'cancel'"/>
+                <button name="action_axs_create_revision" type="object" string="Create Revision" class="btn-primary"
+                        groups="axs_purchase_tools.group_axs_po_revision" invisible="state != 'cancel'"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_axs_view_documents" type="object" class="oe_stat_button" icon="fa-folder-open"
+                        groups="axs_purchase_tools.group_axs_po_document">
+                    <field name="axs_document_count" widget="statinfo" string="Documents"/>
+                </button>
+                <button name="action_axs_view_splits" type="object" class="oe_stat_button" icon="fa-code-fork"
+                        invisible="axs_split_count == 0">
+                    <field name="axs_split_count" widget="statinfo" string="Split"/>
+                </button>
+                <button name="action_axs_view_extracts" type="object" class="oe_stat_button" icon="fa-share-square-o"
+                        invisible="axs_extract_count == 0">
+                    <field name="axs_extract_count" widget="statinfo" string="Extracted"/>
+                </button>
+                <button name="action_axs_view_revisions" type="object" class="oe_stat_button" icon="fa-history"
+                        invisible="axs_revision_count == 0">
+                    <field name="axs_revision_count" widget="statinfo" string="Revisions"/>
+                </button>
+            </xpath>
+            <xpath expr="//div[hasclass('oe_title')]" position="before">
+                <field name="active" invisible="1"/>
+                <field name="axs_signature_enabled" invisible="1"/>
+                <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+            </xpath>
+            <xpath expr="//form/sheet//field[@name='partner_ref'][not(ancestor::field)]" position="after">
+                <field name="axs_tag_ids" widget="many2many_tags" options="{'color_field': 'color', 'no_create_edit': True}"/>
+                <field name="axs_template_id" invisible="state not in ('draft', 'sent')" options="{'no_create': True}"/>
+                <field name="axs_split_source_id" invisible="not axs_split_source_id"/>
+                <field name="axs_revision_source_id" invisible="not axs_revision_source_id"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']" position="before">
+                <div class="o_axs_line_tools d-flex flex-wrap gap-1 mb-2" invisible="state not in ('draft', 'sent')">
+                    <button name="action_axs_product_search" type="object" string="Select Products"
+                            icon="fa-search" class="btn btn-secondary btn-sm"/>
+                    <button name="action_axs_history" type="object" string="Order History" icon="fa-history"
+                            class="btn btn-secondary btn-sm"/>
+                    <button name="action_axs_import_lines" type="object" string="Import Lines" icon="fa-upload"
+                            class="btn btn-secondary btn-sm" groups="axs_purchase_tools.group_axs_po_import"/>
+                    <button name="action_axs_apply_template" type="object" string="Apply Template" icon="fa-clone"
+                            class="btn btn-secondary btn-sm" invisible="not axs_template_id"/>
+                    <span class="flex-grow-1"/>
+                    <button name="action_axs_tick_all" type="object" string="Tick All" icon="fa-check-square-o"
+                            class="btn btn-link btn-sm"/>
+                    <button name="action_axs_untick_all" type="object" string="Untick All" icon="fa-square-o"
+                            class="btn btn-link btn-sm"/>
+                    <button name="action_axs_split" type="object" string="Split RFQ" icon="fa-code-fork"
+                            class="btn btn-secondary btn-sm"/>
+                    <button name="action_axs_extract" type="object" string="Extract RFQ" icon="fa-share-square-o"
+                            class="btn btn-secondary btn-sm"/>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='sequence']" position="before">
+                <field name="axs_selected" string=" " nolabel="1" width="30px"
+                       column_invisible="parent.state not in ('draft', 'sent')" invisible="display_type"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list//field[@name='name']" position="attributes">
+                <attribute name="class">o_axs_ellipsis</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list//field[@name='product_id']" position="attributes">
+                <attribute name="class">o_axs_ellipsis</attribute>
+            </xpath>
+            <xpath expr="//notebook/page[@name='purchase_delivery_invoice']" position="after">
+                <page string="Checklist" name="axs_checklist">
+                    <group>
+                        <group>
+                            <field name="axs_checklist_template_ids" widget="many2many_tags"
+                                   options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="axs_checklist_progress" widget="progressbar"/>
+                        </group>
+                    </group>
+                    <field name="axs_checklist_line_ids">
+                        <list editable="bottom" decoration-success="state == 'done'"
+                              decoration-muted="state == 'cancel'">
+                            <field name="sequence" widget="handle"/>
+                            <field name="checklist_id" options="{'no_create': True}"/>
+                            <field name="description"/>
+                            <field name="state" widget="badge" decoration-success="state == 'done'"
+                                   decoration-info="state == 'new'"/>
+                            <field name="done_by_id" optional="show"/>
+                            <field name="done_on" optional="hide"/>
+                            <button name="action_done" type="object" icon="fa-check" title="Complete"
+                                    invisible="state == 'done'"/>
+                            <button name="action_cancel" type="object" icon="fa-times" title="Cancel"
+                                    invisible="state == 'cancel'"/>
+                            <button name="action_reset" type="object" icon="fa-undo" title="Reset"
+                                    invisible="state == 'new'"/>
+                        </list>
+                    </field>
+                </page>
+                <page string="Signature" name="axs_signature" invisible="not axs_signature_enabled">
+                    <group>
+                        <group>
+                            <field name="axs_signed_by"/>
+                            <field name="axs_signed_on"/>
+                        </group>
+                        <group>
+                            <field name="axs_signature" widget="signature" options="{'full_name': 'axs_signed_by'}"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+            <xpath expr="//form/sheet//field[@name='origin'][not(ancestor::field)]" position="after">
+                <field name="axs_report_template_ids" widget="many2many_tags" options="{'no_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_order_kpis_tree_axs_tools" model="ir.ui.view">
+        <field name="name">purchase.order.rfq.list.axs.tools</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_kpis_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="axs_tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="show"/>
+                <field name="axs_checklist_progress" widget="progressbar" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_order_view_tree_axs_tools" model="ir.ui.view">
+        <field name="name">purchase.order.list.axs.tools</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="axs_tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="show"/>
+                <field name="axs_checklist_progress" widget="progressbar" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_order_tree_axs_tools" model="ir.ui.view">
+        <field name="name">purchase.order.tree.axs.tools</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="axs_tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="show"/>
+                <field name="axs_checklist_progress" widget="progressbar" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_purchase_order_kanban_axs_tools" model="ir.ui.view">
+        <field name="name">purchase.order.kanban.axs.tools</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.view_purchase_order_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//templates//field[@name='priority']/.." position="after">
+                <div class="d-flex align-items-center gap-2 mt-1">
+                    <field name="axs_tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                    <field name="axs_checklist_progress" widget="progressbar" class="ms-auto o_axs_kanban_progress"
+                           invisible="not axs_checklist_progress"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_order_search_axs_tools" model="ir.ui.view">
+        <field name="name">purchase.order.search.axs.tools</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="axs_tag_ids"/>
+            </xpath>
+            <xpath expr="//filter[1]" position="before">
+                <filter string="Checklist Complete" name="axs_checklist_complete"
+                        domain="[('axs_checklist_complete', '=', True)]"/>
+                <filter string="Checklist Incomplete" name="axs_checklist_incomplete"
+                        domain="[('axs_checklist_line_ids', '!=', False), ('axs_checklist_complete', '=', False)]"/>
+                <filter string="Split or Extracted" name="axs_split" domain="[('axs_split_source_id', '!=', False)]"/>
+                <filter string="Revisions" name="axs_revisions" domain="[('axs_revision_source_id', '!=', False)]"/>
+                <filter string="Archived" name="axs_archived" domain="[('active', '=', False)]"/>
+                <separator/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_order_rfq_search_axs_tools" model="ir.ui.view">
+        <field name="name">purchase.order.rfq.search.axs.tools</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.view_purchase_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="axs_tag_ids"/>
+            </xpath>
+            <xpath expr="//filter[1]" position="before">
+                <filter string="Checklist Complete" name="axs_checklist_complete"
+                        domain="[('axs_checklist_complete', '=', True)]"/>
+                <filter string="Checklist Incomplete" name="axs_checklist_incomplete"
+                        domain="[('axs_checklist_line_ids', '!=', False), ('axs_checklist_complete', '=', False)]"/>
+                <filter string="Archived" name="axs_archived" domain="[('active', '=', False)]"/>
+                <separator/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- actions in the list Action menu -->
+    <record id="action_server_axs_merge" model="ir.actions.server">
+        <field name="name">Merge Purchase Orders</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="binding_model_id" ref="purchase.model_purchase_order"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_axs_merge()</field>
+    </record>
+    <record id="action_server_axs_cancel" model="ir.actions.server">
+        <field name="name">Cancel Orders...</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="binding_model_id" ref="purchase.model_purchase_order"/>
+        <field name="binding_view_types">list</field>
+        <field name="group_ids" eval="[(4, ref('axs_purchase_tools.group_axs_po_cancel'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_axs_cancel_wizard()</field>
+    </record>
+    <record id="action_server_axs_excel" model="ir.actions.server">
+        <field name="name">Excel Report</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="binding_model_id" ref="purchase.model_purchase_order"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_axs_excel_report()</field>
+    </record>
+    <record id="action_axs_tag_wizard" model="ir.actions.act_window">
+        <field name="name">Update Tags</field>
+        <field name="res_model">axs.purchase.tag.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="purchase.model_purchase_order"/>
+        <field name="binding_view_types">list</field>
+    </record>
+</odoo>
