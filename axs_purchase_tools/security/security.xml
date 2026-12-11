@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_axs_po_import" model="res.groups">
+        <field name="name">Purchase Tools: Import Orders and Lines</field>
+    </record>
+    <record id="group_axs_po_archive" model="res.groups">
+        <field name="name">Purchase Tools: Archive Orders</field>
+    </record>
+    <record id="group_axs_po_cancel" model="res.groups">
+        <field name="name">Purchase Tools: Advanced Cancel</field>
+    </record>
+    <record id="group_axs_po_revision" model="res.groups">
+        <field name="name">Purchase Tools: Revisions</field>
+    </record>
+    <record id="group_axs_po_document" model="res.groups">
+        <field name="name">Purchase Tools: Documents</field>
+    </record>
+    <record id="group_axs_po_whatsapp" model="res.groups">
+        <field name="name">Purchase Tools: WhatsApp</field>
+    </record>
+    <record id="group_axs_po_receipt" model="res.groups">
+        <field name="name">Purchase Tools: Receipt Report</field>
+    </record>
+    <record id="group_axs_po_discount" model="res.groups">
+        <field name="name">Purchase Tools: Discount on Lines</field>
+    </record>
+    <record id="group_axs_po_custom_fields" model="res.groups">
+        <field name="name">Purchase Tools: Manage Custom Fields and Tabs</field>
+    </record>
+
+    <!-- purchase administrators always have the tools; the settings extend them to every purchase user -->
+    <record id="purchase.group_purchase_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_axs_po_import')), (4, ref('group_axs_po_archive')),
+                                         (4, ref('group_axs_po_cancel')), (4, ref('group_axs_po_revision')),
+                                         (4, ref('group_axs_po_document')), (4, ref('group_axs_po_whatsapp')),
+                                         (4, ref('group_axs_po_receipt')), (4, ref('group_axs_po_custom_fields'))]"/>
+    </record>
+</odoo>

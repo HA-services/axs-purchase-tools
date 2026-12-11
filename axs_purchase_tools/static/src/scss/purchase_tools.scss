@@ -1,0 +1,18 @@
+// Long descriptions on purchase order lines: one line with an ellipsis, full text while editing the line.
+.o_list_table .o_data_row:not(.o_selected_row) {
+    td.o_axs_ellipsis,
+    td .o_axs_ellipsis {
+        max-width: 26rem;
+        overflow: hidden;
+
+        &, * {
+            white-space: nowrap !important;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+}
+
+.o_axs_kanban_progress {
+    max-width: 8rem;
+}

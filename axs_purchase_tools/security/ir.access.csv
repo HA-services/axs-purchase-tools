@@ -1,0 +1,40 @@
+id,name,model_id,group_id/id,operation,domain
+access_axs_purchase_tag_user,axs.purchase.tag user,axs.purchase.tag,purchase.group_purchase_user,r,
+access_axs_purchase_tag_manager,axs.purchase.tag manager,axs.purchase.tag,purchase.group_purchase_manager,crud,
+access_axs_purchase_template_user,axs.purchase.template user,axs.purchase.template,purchase.group_purchase_user,r,
+access_axs_purchase_template_manager,axs.purchase.template manager,axs.purchase.template,purchase.group_purchase_manager,crud,
+access_axs_purchase_template_line_user,axs.purchase.template.line user,axs.purchase.template.line,purchase.group_purchase_user,r,
+access_axs_purchase_template_line_manager,axs.purchase.template.line manager,axs.purchase.template.line,purchase.group_purchase_manager,crud,
+access_axs_purchase_checklist_user,axs.purchase.checklist user,axs.purchase.checklist,purchase.group_purchase_user,r,
+access_axs_purchase_checklist_manager,axs.purchase.checklist manager,axs.purchase.checklist,purchase.group_purchase_manager,crud,
+access_axs_purchase_checklist_template_user,axs.purchase.checklist.template user,axs.purchase.checklist.template,purchase.group_purchase_user,r,
+access_axs_purchase_checklist_template_manager,axs.purchase.checklist.template manager,axs.purchase.checklist.template,purchase.group_purchase_manager,crud,
+access_axs_purchase_report_template_user,axs.purchase.report.template user,axs.purchase.report.template,purchase.group_purchase_user,r,
+access_axs_purchase_report_template_manager,axs.purchase.report.template manager,axs.purchase.report.template,purchase.group_purchase_manager,crud,
+access_axs_purchase_report_section_user,axs.purchase.report.section user,axs.purchase.report.section,purchase.group_purchase_user,r,
+access_axs_purchase_report_section_manager,axs.purchase.report.section manager,axs.purchase.report.section,purchase.group_purchase_manager,crud,
+access_axs_purchase_checklist_line_user,axs.purchase.checklist.line user,axs.purchase.checklist.line,purchase.group_purchase_user,crud,
+access_axs_purchase_checklist_line_manager,axs.purchase.checklist.line manager,axs.purchase.checklist.line,purchase.group_purchase_manager,crud,
+access_axs_purchase_document_user,axs.purchase.document user,axs.purchase.document,axs_purchase_tools.group_axs_po_document,crud,
+access_axs_purchase_custom_field_user,axs.purchase.custom.field user,axs.purchase.custom.field,purchase.group_purchase_user,r,
+access_axs_purchase_custom_field_mgr,axs.purchase.custom.field manager,axs.purchase.custom.field,axs_purchase_tools.group_axs_po_custom_fields,crud,
+access_axs_purchase_custom_tab_user,axs.purchase.custom.tab user,axs.purchase.custom.tab,purchase.group_purchase_user,r,
+access_axs_purchase_custom_tab_mgr,axs.purchase.custom.tab manager,axs.purchase.custom.tab,axs_purchase_tools.group_axs_po_custom_fields,crud,
+access_axs_purchase_split_wizard,axs.purchase.split.wizard,axs.purchase.split.wizard,purchase.group_purchase_user,crud,
+access_axs_purchase_split_wizard_line,axs.purchase.split.wizard.line,axs.purchase.split.wizard.line,purchase.group_purchase_user,crud,
+access_axs_purchase_merge_wizard,axs.purchase.merge.wizard,axs.purchase.merge.wizard,purchase.group_purchase_user,crud,
+access_axs_purchase_cancel_wizard,axs.purchase.cancel.wizard,axs.purchase.cancel.wizard,purchase.group_purchase_user,crud,
+access_axs_purchase_tag_wizard,axs.purchase.tag.wizard,axs.purchase.tag.wizard,purchase.group_purchase_user,crud,
+access_axs_purchase_history_wizard,axs.purchase.history.wizard,axs.purchase.history.wizard,purchase.group_purchase_user,crud,
+access_axs_purchase_history_wizard_line,axs.purchase.history.wizard.line,axs.purchase.history.wizard.line,purchase.group_purchase_user,crud,
+access_axs_purchase_product_search,axs.purchase.product.search,axs.purchase.product.search,purchase.group_purchase_user,crud,
+access_axs_purchase_product_search_criterion,axs.purchase.product.search.criterion,axs.purchase.product.search.criterion,purchase.group_purchase_user,crud,
+access_axs_purchase_product_search_result,axs.purchase.product.search.result,axs.purchase.product.search.result,purchase.group_purchase_user,crud,
+access_axs_purchase_import_wizard,axs.purchase.import.wizard,axs.purchase.import.wizard,purchase.group_purchase_user,crud,
+access_axs_purchase_whatsapp_wizard,axs.purchase.whatsapp.wizard,axs.purchase.whatsapp.wizard,purchase.group_purchase_user,crud,
+rule_axs_purchase_tag_company,Purchase tags: multi-company,axs.purchase.tag,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_axs_purchase_template_company,Purchase templates: multi-company,axs.purchase.template,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_axs_purchase_report_template_company,Purchase report templates: multi-company,axs.purchase.report.template,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_axs_purchase_checklist_company,Purchase checklist items: multi-company,axs.purchase.checklist,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_axs_purchase_checklist_template_company,Purchase checklist templates: multi-company,axs.purchase.checklist.template,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_axs_purchase_document_company,Purchase documents: multi-company,axs.purchase.document,,crud,"[('company_id', 'in', company_ids)]"

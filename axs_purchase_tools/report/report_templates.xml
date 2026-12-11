@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- sections of report templates -->
+    <template id="report_template_sections">
+        <div t-foreach="axs_templates" t-as="axs_template" class="o_axs_report_template"
+             style="page-break-before: always;">
+            <h3 class="mt-0" t-field="axs_template.name"/>
+            <div t-foreach="axs_template.section_ids" t-as="section" class="mb-3"
+                 t-attf-style="{{ 'border: 1px solid #b8b8c8; padding: 12px 16px;' if axs_template.border else '' }}">
+                <h5 t-if="section.title" t-field="section.title"/>
+                <div t-if="section.content_type == 'html'" t-field="section.content_html"/>
+                <div t-else="" style="white-space: pre-wrap;" t-field="section.content_text"/>
+            </div>
+        </div>
+    </template>
+
+    <template id="report_purchaseorder_document_axs_tools" inherit_id="purchase.report_purchaseorder_document">
+        <xpath expr="//div[@id='total']" position="after">
+            <div t-if="o.axs_signature_enabled and o.axs_signature" class="row mt-4 o_axs_signature">
+                <div class="col-5 offset-7 text-center">
+                    <img t-att-src="image_data_uri(o.axs_signature)" style="max-height: 90px; max-width: 100%;"
+                         alt="Signature"/>
+                    <div class="border-top pt-1">
+                        <span t-field="o.axs_signed_by"/>
+                        <span t-if="o.axs_signed_on"> · <span t-field="o.axs_signed_on"/></span>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('page')]" position="inside">
+            <t t-set="axs_templates" t-value="o._axs_print_templates()"/>
+            <t t-call="axs_purchase_tools.report_template_sections"/>
+        </xpath>
+    </template>
+
+    <template id="report_purchasequotation_document_axs_tools" inherit_id="purchase.report_purchasequotation_document">
+        <xpath expr="//div[hasclass('page')]" position="inside">
+            <t t-set="axs_templates" t-value="o._axs_print_templates()"/>
+            <t t-call="axs_purchase_tools.report_template_sections"/>
+        </xpath>
+    </template>
+
+    <!-- a report template printed on its own -->
+    <template id="report_axs_template_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="axs_template">
+                <t t-call="web.basic_layout">
+                    <div class="page">
+                        <div t-if="axs_template.layout != 'basic'" class="row mb-4 pb-2 border-bottom">
+                            <div class="col-6">
+                                <img t-if="(axs_template.company_id or res_company).logo and axs_template.layout == 'full'"
+                                     t-att-src="image_data_uri((axs_template.company_id or res_company).logo)" style="max-height: 50px;" alt="Logo"/>
+                                <h4 class="mb-0" t-out="(axs_template.company_id or res_company).name"/>
+                            </div>
+                            <div t-if="axs_template.layout == 'full'" class="col-6 text-end small">
+                                <div t-field="(axs_template.company_id or res_company).partner_id"
+                                     t-options="{'widget': 'contact', 'fields': ['address', 'phone', 'email'], 'no_marker': True}"/>
+                            </div>
+                        </div>
+                        <t t-set="axs_templates" t-value="axs_template"/>
+                        <h3 t-field="axs_template.name"/>
+                        <div t-foreach="axs_template.section_ids" t-as="section" class="mb-3"
+                             t-attf-style="{{ 'border: 1px solid #b8b8c8; padding: 12px 16px;' if axs_template.border else '' }}">
+                            <h5 t-if="section.title" t-field="section.title"/>
+                            <div t-if="section.content_type == 'html'" t-field="section.content_html"/>
+                            <div t-else="" style="white-space: pre-wrap;" t-field="section.content_text"/>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_axs_template" model="ir.actions.report">
+        <field name="name">Report Template</field>
+        <field name="model">axs.purchase.report.template</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">axs_purchase_tools.report_axs_template_document</field>
+        <field name="print_report_name">object.name</field>
+        <field name="binding_model_id" ref="model_axs_purchase_report_template"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- compact receipt -->
+    <record id="paperformat_axs_purchase_receipt" model="report.paperformat">
+        <field name="name">Purchase Receipt (80 mm)</field>
+        <field name="format">custom</field>
+        <field name="page_height">250</field>
+        <field name="page_width">80</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">4</field>
+        <field name="margin_bottom">4</field>
+        <field name="margin_left">3</field>
+        <field name="margin_right">3</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">96</field>
+    </record>
+
+    <template id="report_purchase_receipt_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <div class="page o_axs_receipt" style="font-size: 11px;">
+                        <div class="text-center">
+                            <strong t-out="o.company_id.name" style="font-size: 13px;"/>
+                            <div t-if="o.company_id.phone" t-out="o.company_id.phone"/>
+                            <div class="mt-2" style="font-size: 14px;">
+                                <strong t-if="o.state in ('draft', 'sent', 'to approve')">Request for Quotation</strong>
+                                <strong t-else="">Purchase Order</strong>
+                            </div>
+                            <div><strong t-field="o.name"/></div>
+                            <div t-field="o.date_order"/>
+                        </div>
+                        <div class="mt-2 border-top pt-1">
+                            <div><span>Vendor:</span> <strong t-field="o.partner_id.name"/></div>
+                            <div t-if="o.partner_ref"><span>Vendor Ref.:</span> <span t-field="o.partner_ref"/></div>
+                            <div t-if="o.user_id"><span>Buyer:</span> <span t-field="o.user_id.name"/></div>
+                        </div>
+                        <table class="table table-sm table-borderless mt-2 mb-1" style="font-size: 11px;">
+                            <thead class="border-bottom border-top">
+                                <tr>
+                                    <th class="ps-0">Item</th>
+                                    <th class="text-end">Qty</th>
+                                    <th class="text-end pe-0">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.order_line" t-as="line">
+                                    <tr t-if="line.display_type == 'line_section'">
+                                        <td colspan="3" class="ps-0"><strong t-field="line.name"/></td>
+                                    </tr>
+                                    <tr t-elif="not line.display_type">
+                                        <td class="ps-0">
+                                            <span t-out="line.product_id.display_name or line.name"/>
+                                            <div class="text-muted">
+                                                <span t-field="line.price_unit"/>
+                                                <span t-if="line.discount"> -<span t-out="line.discount"/>%</span>
+                                            </div>
+                                        </td>
+                                        <td class="text-end"><span t-field="line.product_qty"/></td>
+                                        <td class="text-end pe-0">
+                                            <span t-field="line.price_subtotal"
+                                                  t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                        <div class="border-top pt-1">
+                            <div class="d-flex justify-content-between"><span>Untaxed</span>
+                                <span t-field="o.amount_untaxed"/></div>
+                            <div class="d-flex justify-content-between"><span>Taxes</span>
+                                <span t-field="o.amount_tax"/></div>
+                            <div class="d-flex justify-content-between" style="font-size: 13px;"><strong>Total</strong>
+                                <strong t-field="o.amount_total"/></div>
+                        </div>
+                        <div class="text-center mt-3 text-muted">Thank you</div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_axs_purchase_receipt" model="ir.actions.report">
+        <field name="name">Purchase Receipt</field>
+        <field name="model">purchase.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">axs_purchase_tools.report_purchase_receipt_document</field>
+        <field name="print_report_name">'Receipt - %s' % object.name</field>
+        <field name="paperformat_id" ref="paperformat_axs_purchase_receipt"/>
+        <field name="binding_model_id" ref="purchase.model_purchase_order"/>
+        <field name="binding_type">report</field>
+        <field name="group_ids" eval="[(4, ref('axs_purchase_tools.group_axs_po_receipt'))]"/>
+    </record>
+</odoo>
