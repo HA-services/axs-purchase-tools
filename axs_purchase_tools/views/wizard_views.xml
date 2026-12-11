@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="axs_purchase_split_wizard_form" model="ir.ui.view">
+        <field name="name">axs.purchase.split.wizard.form</field>
+        <field name="model">axs.purchase.split.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="mode" invisible="1"/>
+                <div class="text-muted mb-2" invisible="mode != 'split'">
+                    Enter the quantity to move for each line. The other RFQ receives these quantities.
+                </div>
+                <div class="text-muted mb-2" invisible="mode != 'extract'">
+                    The lines below are moved, with their full quantities, to the other RFQ.
+                </div>
+                <group>
+                    <group>
+                        <field name="order_id" readonly="1"/>
+                        <field name="target" widget="radio" options="{'horizontal': True}"/>
+                        <field name="target_order_id" invisible="target != 'existing'"
+                               required="target == 'existing'" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="partner_id"/>
+                        <field name="company_id" invisible="1"/>
+                        <field name="currency_id" invisible="1"/>
+                    </group>
+                </group>
+                <field name="line_ids">
+                    <tree editable="bottom" create="0">
+                        <field name="po_line_id" column_invisible="True"/>
+                        <field name="product_id"/>
+                        <field name="name" optional="hide"/>
+                        <field name="ordered_qty"/>
+                        <field name="quantity" readonly="parent.mode == 'extract'"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button name="action_apply" type="object" string="Split" class="btn-primary"
+                            invisible="mode != 'split'" data-hotkey="q"/>
+                    <button name="action_apply" type="object" string="Extract" class="btn-primary"
+                            invisible="mode != 'extract'" data-hotkey="q"/>
+                    <button string="Discard" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="axs_purchase_merge_wizard_form" model="ir.ui.view">
+        <field name="name">axs.purchase.merge.wizard.form</field>
+        <field name="model">axs.purchase.merge.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="partner_ids" invisible="1"/>
+                        <field name="partner_id" options="{'no_create': True}" required="1"/>
+                        <field name="merge_type" widget="radio"/>
+                        <field name="target_order_id" invisible="merge_type != 'existing'"
+                               required="merge_type == 'existing'" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="other_action" widget="radio"/>
+                    </group>
+                </group>
+                <field name="order_ids" readonly="1">
+                    <tree>
+                        <field name="name"/>
+                        <field name="partner_id"/>
+                        <field name="date_order"/>
+                        <field name="amount_total"/>
+                        <field name="state"/>
+                    </tree>
+                </field>
+                <div class="text-muted">
+                    Lines with the same product, unit, price, discount, taxes and description are combined.
+                </div>
+                <footer>
+                    <button name="action_merge" type="object" string="Merge" class="btn-primary" data-hotkey="q"/>
+                    <button string="Discard" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="axs_purchase_cancel_wizard_form" model="ir.ui.view">
+        <field name="name">axs.purchase.cancel.wizard.form</field>
+        <field name="model">axs.purchase.cancel.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="mode" widget="radio"/>
+                        <field name="cancel_bills"/>
+                    </group>
+                    <group>
+                        <field name="reason" placeholder="Optional, logged on each order"/>
+                    </group>
+                </group>
+                <div class="alert alert-warning" role="alert" invisible="mode != 'delete'">
+                    The orders are deleted after cancellation. This cannot be undone.
+                </div>
+                <div class="text-muted small">
+                    Pending receipts are cancelled with the order. Receipts already validated must be returned first.
+                </div>
+                <field name="order_ids" readonly="1">
+                    <tree>
+                        <field name="name"/>
+                        <field name="partner_id"/>
+                        <field name="amount_total"/>
+                        <field name="state"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button name="action_apply" type="object" string="Apply" class="btn-primary" data-hotkey="q"/>
+                    <button string="Discard" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="axs_purchase_tag_wizard_form" model="ir.ui.view">
+        <field name="name">axs.purchase.tag.wizard.form</field>
+        <field name="model">axs.purchase.tag.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="mode" widget="radio" options="{'horizontal': True}"/>
+                    <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                    <field name="order_ids" widget="many2many_tags" readonly="1"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Done" class="btn-primary" data-hotkey="q"/>
+                    <button string="Discard" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="axs_purchase_history_wizard_form" model="ir.ui.view">
+        <field name="name">axs.purchase.history.wizard.form</field>
+        <field name="model">axs.purchase.history.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="order_id" readonly="1"/>
+                        <field name="partner_id"/>
+                    </group>
+                    <group>
+                        <field name="limit"/>
+                    </group>
+                </group>
+                <field name="line_ids">
+                    <tree editable="bottom" create="0" delete="0" decoration-success="added">
+                        <field name="selected" nolabel="1" string=" " width="30px"/>
+                        <field name="source_order_id"/>
+                        <field name="date_order"/>
+                        <field name="product_id"/>
+                        <field name="ordered_qty"/>
+                        <field name="price_unit"/>
+                        <field name="quantity"/>
+                        <field name="added" column_invisible="True"/>
+                        <button name="action_reorder" type="object" string="Reorder" icon="fa-cart-plus"
+                                class="btn-link" invisible="added"/>
+                    </tree>
+                </field>
+                <div class="text-muted" invisible="line_ids">No confirmed order for this vendor yet.</div>
+                <footer>
+                    <button name="action_reorder_selected" type="object" string="Reorder Selected" class="btn-primary"
+                            data-hotkey="q"/>
+                    <button name="action_reorder_all" type="object" string="Reorder All Lines" data-hotkey="w"/>
+                    <button string="Close" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="axs_purchase_product_search_form" model="ir.ui.view">
+        <field name="name">axs.purchase.product.search.form</field>
+        <field name="model">axs.purchase.product.search</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="allowed_field_ids" invisible="1"/>
+                <field name="searched" invisible="1"/>
+                <field name="order_id" invisible="1"/>
+                <field name="criterion_ids">
+                    <tree editable="bottom">
+                        <field name="field_id" domain="[('id', 'in', parent.allowed_field_ids)]"
+                               options="{'no_create': True, 'no_open': True}"/>
+                        <field name="operator"/>
+                        <field name="value"/>
+                    </tree>
+                </field>
+                <group>
+                    <group>
+                        <field name="attribute_value_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        <field name="vendor_only"/>
+                    </group>
+                    <group>
+                        <field name="default_quantity"/>
+                    </group>
+                </group>
+                <div class="d-flex gap-2 mb-2">
+                    <button name="action_search" type="object" string="Filter" icon="fa-filter" class="btn-primary"/>
+                    <button name="action_reset" type="object" string="Reset" icon="fa-eraser" class="btn-secondary"/>
+                    <span class="ms-auto text-muted align-self-center" invisible="not searched">
+                        <field name="result_count" class="fw-bold"/> products found
+                    </span>
+                </div>
+                <field name="result_ids" invisible="not searched">
+                    <tree editable="bottom" create="0">
+                        <field name="selected" nolabel="1" string=" " width="30px"/>
+                        <field name="product_id" readonly="1"/>
+                        <field name="default_code" optional="show"/>
+                        <field name="standard_price" optional="hide"/>
+                        <field name="quantity"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button name="action_add_selected" type="object" string="Add Selected" class="btn-primary"
+                            data-hotkey="q" invisible="not searched"/>
+                    <button name="action_add_all" type="object" string="Add All Results" data-hotkey="w"
+                            invisible="not searched"/>
+                    <button string="Close" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="axs_purchase_import_wizard_form" model="ir.ui.view">
+        <field name="name">axs.purchase.import.wizard.form</field>
+        <field name="model">axs.purchase.import.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="state" invisible="1"/>
+                <group invisible="state == 'done'">
+                    <group>
+                        <field name="import_type" readonly="1"/>
+                        <field name="order_id" invisible="import_type != 'lines'" readonly="1"/>
+                        <field name="file" filename="file_name"/>
+                        <field name="file_name" invisible="1"/>
+                    </group>
+                    <group>
+                        <field name="product_by" invisible="import_type == 'checklists'"/>
+                        <field name="confirm_orders" invisible="import_type != 'orders'"/>
+                    </group>
+                </group>
+                <div class="alert alert-info" role="alert" invisible="state == 'done'">
+                    <p class="mb-1"><strong>Columns:</strong> <field name="columns_help" class="d-inline"/></p>
+                    <p class="mb-0">CSV, XLSX or XLS. The first row is the header. Rows with an error are skipped and
+                        listed with the reason.</p>
+                </div>
+                <div class="d-flex gap-2" invisible="state == 'done'">
+                    <button name="action_sample_csv" type="object" string="Sample CSV" icon="fa-download"
+                            class="btn-link"/>
+                    <button name="action_sample_xlsx" type="object" string="Sample Excel" icon="fa-download"
+                            class="btn-link"/>
+                </div>
+                <field name="result" invisible="state != 'done'" nolabel="1"/>
+                <footer>
+                    <button name="action_import" type="object" string="Import" class="btn-primary"
+                            invisible="state == 'done'" data-hotkey="q"/>
+                    <button name="action_view_orders" type="object" string="Open Imported Orders" class="btn-primary"
+                            invisible="state != 'done' or import_type != 'orders'"/>
+                    <button string="Close" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="axs_purchase_whatsapp_wizard_form" model="ir.ui.view">
+        <field name="name">axs.purchase.whatsapp.wizard.form</field>
+        <field name="model">axs.purchase.whatsapp.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="order_id" invisible="not order_id" readonly="1"/>
+                    <field name="partner_id"/>
+                    <field name="phone" widget="phone" required="1"/>
+                    <field name="message" widget="text" placeholder="Your message"/>
+                </group>
+                <footer>
+                    <button name="action_send" type="object" string="Open WhatsApp" class="btn-primary" icon="fa-whatsapp"
+                            data-hotkey="q"/>
+                    <button string="Discard" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
