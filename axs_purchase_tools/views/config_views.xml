@@ -1,0 +1,513 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- tags -->
+    <record id="axs_purchase_tag_list" model="ir.ui.view">
+        <field name="name">axs.purchase.tag.list</field>
+        <field name="model">axs.purchase.tag</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="color" widget="color_picker"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="active" widget="boolean_toggle" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_axs_purchase_tag" model="ir.actions.act_window">
+        <field name="name">Purchase Tags</field>
+        <field name="res_model">axs.purchase.tag</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first purchase tag</p>
+            <p>Tags group requests for quotation and purchase orders, for example by project or priority.</p>
+        </field>
+    </record>
+
+    <!-- purchase templates -->
+    <record id="axs_purchase_template_list" model="ir.ui.view">
+        <field name="name">axs.purchase.template.list</field>
+        <field name="model">axs.purchase.template</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="partner_id" optional="show"/>
+                <field name="line_count"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="axs_purchase_template_form" model="ir.ui.view">
+        <field name="name">axs.purchase.template.form</field>
+        <field name="model">axs.purchase.template</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="active" invisible="1"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Monthly office supplies"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Products" name="products">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="product_id"/>
+                                    <field name="name"/>
+                                    <field name="product_qty"/>
+                                    <field name="product_uom_id"/>
+                                    <field name="price_unit"/>
+                                    <field name="discount"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="note" placeholder="When and how to use this template"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_axs_purchase_template" model="ir.actions.act_window">
+        <field name="name">Purchase Templates</field>
+        <field name="res_model">axs.purchase.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a purchase template</p>
+            <p>Templates add a ready list of products, quantities and prices to a request for quotation.</p>
+        </field>
+    </record>
+
+    <!-- checklists -->
+    <record id="axs_purchase_checklist_list" model="ir.ui.view">
+        <field name="name">axs.purchase.checklist.list</field>
+        <field name="model">axs.purchase.checklist</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_axs_purchase_checklist" model="ir.actions.act_window">
+        <field name="name">Checklist Items</field>
+        <field name="res_model">axs.purchase.checklist</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a checklist item</p>
+            <p>Checklist items are the steps to complete on each order, for example "Quality certificate received".</p>
+        </field>
+    </record>
+    <record id="axs_purchase_checklist_template_list" model="ir.ui.view">
+        <field name="name">axs.purchase.checklist.template.list</field>
+        <field name="model">axs.purchase.checklist.template</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="checklist_ids" widget="many2many_tags"/>
+                <field name="is_default"/>
+            </list>
+        </field>
+    </record>
+    <record id="axs_purchase_checklist_template_form" model="ir.ui.view">
+        <field name="name">axs.purchase.checklist.template.form</field>
+        <field name="model">axs.purchase.checklist.template</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Imported goods"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="is_default"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <field name="checklist_ids">
+                        <list>
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                            <field name="description"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_axs_purchase_checklist_template" model="ir.actions.act_window">
+        <field name="name">Checklist Templates</field>
+        <field name="res_model">axs.purchase.checklist.template</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- report templates -->
+    <record id="axs_purchase_report_template_list" model="ir.ui.view">
+        <field name="name">axs.purchase.report.template.list</field>
+        <field name="model">axs.purchase.report.template</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="layout"/>
+                <field name="print_on"/>
+                <field name="auto_add"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="axs_purchase_report_template_form" model="ir.ui.view">
+        <field name="name">axs.purchase.report.template.form</field>
+        <field name="model">axs.purchase.report.template</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="active" invisible="1"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Terms and Conditions"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="layout" widget="radio"/>
+                            <field name="border"/>
+                        </group>
+                        <group>
+                            <field name="print_on"/>
+                            <field name="auto_add"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <field name="section_ids">
+                        <list>
+                            <field name="sequence" widget="handle"/>
+                            <field name="title"/>
+                            <field name="content_type"/>
+                        </list>
+                        <form>
+                            <group>
+                                <field name="title"/>
+                                <field name="content_type" widget="radio" options="{'horizontal': True}"/>
+                            </group>
+                            <field name="content_text" invisible="content_type != 'text'" nolabel="1"
+                                   placeholder="Plain text, printed as typed"/>
+                            <field name="content_html" invisible="content_type != 'html'" nolabel="1"/>
+                        </form>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_axs_purchase_report_template" model="ir.actions.act_window">
+        <field name="name">Report Templates</field>
+        <field name="res_model">axs.purchase.report.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a report template</p>
+            <p>Templates are pages such as terms and conditions or a product brochure, printed after your requests
+                for quotation and purchase orders, or on their own.</p>
+        </field>
+    </record>
+
+    <!-- custom fields and tabs -->
+    <record id="axs_purchase_custom_field_list" model="ir.ui.view">
+        <field name="name">axs.purchase.custom.field.list</field>
+        <field name="model">axs.purchase.custom.field</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'draft'">
+                <field name="sequence" widget="handle"/>
+                <field name="field_description"/>
+                <field name="name"/>
+                <field name="ttype"/>
+                <field name="widget" optional="show"/>
+                <field name="position"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+    <record id="axs_purchase_custom_field_form" model="ir.ui.view">
+        <field name="name">axs.purchase.custom.field.form</field>
+        <field name="model">axs.purchase.custom.field</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_create_field" type="object" string="Create Field" class="btn-primary"
+                            invisible="state == 'done'"/>
+                    <button name="action_remove_field" type="object" string="Remove Field" invisible="state != 'done'"
+                            confirm="The field and its values will be removed from all purchase orders. Continue?"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Field">
+                            <field name="field_description"/>
+                            <field name="name" readonly="state == 'done'"/>
+                            <field name="ttype" readonly="state == 'done'"/>
+                            <field name="widget"/>
+                            <field name="relation_model_id" readonly="state == 'done'"
+                                   invisible="ttype not in ('many2one', 'many2many')"
+                                   required="ttype in ('many2one', 'many2many')"/>
+                            <field name="domain" invisible="ttype not in ('many2one', 'many2many')"/>
+                            <field name="selection_options" readonly="state == 'done'" invisible="ttype != 'selection'"
+                                   placeholder="draft:Draft&#10;approved:Approved"/>
+                        </group>
+                        <group string="Behaviour">
+                            <field name="required"/>
+                            <field name="copied"/>
+                            <field name="tracking"/>
+                            <field name="help"/>
+                        </group>
+                        <group string="Placement">
+                            <field name="position" widget="radio"/>
+                            <field name="anchor" invisible="position != 'after'" required="position == 'after'"/>
+                            <field name="tab_id" invisible="position != 'tab'" required="position == 'tab'"/>
+                        </group>
+                        <group string="Access">
+                            <field name="group_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_axs_purchase_custom_field" model="ir.actions.act_window">
+        <field name="name">Custom Fields</field>
+        <field name="res_model">axs.purchase.custom.field</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a field to purchase orders</p>
+            <p>Define the label, type and position, then click Create Field. No code is needed.</p>
+        </field>
+    </record>
+    <record id="axs_purchase_custom_tab_list" model="ir.ui.view">
+        <field name="name">axs.purchase.custom.tab.list</field>
+        <field name="model">axs.purchase.custom.tab</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'draft'">
+                <field name="sequence" widget="handle"/>
+                <field name="label"/>
+                <field name="name"/>
+                <field name="position"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+    <record id="axs_purchase_custom_tab_form" model="ir.ui.view">
+        <field name="name">axs.purchase.custom.tab.form</field>
+        <field name="model">axs.purchase.custom.tab</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_create_tab" type="object" string="Create Tab" class="btn-primary"
+                            invisible="state == 'done'"/>
+                    <button name="action_remove_tab" type="object" string="Remove Tab" invisible="state != 'done'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="label"/>
+                            <field name="name" readonly="state == 'done'" placeholder="e.g. extra_info"/>
+                            <field name="position" readonly="state == 'done'"/>
+                        </group>
+                        <group>
+                            <field name="group_ids" widget="many2many_tags" readonly="state == 'done'"
+                                   options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <field name="field_ids" readonly="1">
+                        <list>
+                            <field name="field_description"/>
+                            <field name="name"/>
+                            <field name="ttype"/>
+                            <field name="state"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_axs_purchase_custom_tab" model="ir.actions.act_window">
+        <field name="name">Custom Tabs</field>
+        <field name="res_model">axs.purchase.custom.tab</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- documents -->
+    <record id="axs_purchase_document_kanban" model="ir.ui.view">
+        <field name="name">axs.purchase.document.kanban</field>
+        <field name="model">axs.purchase.document</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="color"/>
+                <field name="state"/>
+                <field name="notify"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex align-items-start gap-2">
+                            <i class="fa fa-file-text-o fa-2x text-muted" title="Document"/>
+                            <div class="flex-grow-1">
+                                <field name="name" class="fw-bold"/>
+                                <div class="text-muted small"><field name="order_id"/> · <field name="partner_id"/></div>
+                            </div>
+                            <field name="state" widget="badge" decoration-danger="state == 'expired'"
+                                   decoration-warning="state == 'soon'" decoration-success="state == 'valid'"/>
+                        </div>
+                        <div class="d-flex mt-2 small">
+                            <span class="text-muted me-1">Expiry:</span><field name="expiry_date"/>
+                            <i t-if="record.notify.raw_value" class="fa fa-bell ms-auto text-primary"
+                               title="Expiry notification on"/>
+                        </div>
+                    </t><!-- /card -->
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="axs_purchase_document_list" model="ir.ui.view">
+        <field name="name">axs.purchase.document.list</field>
+        <field name="model">axs.purchase.document</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="state == 'expired'" decoration-warning="state == 'soon'">
+                <field name="name"/>
+                <field name="order_id"/>
+                <field name="partner_id" optional="show"/>
+                <field name="expiry_date"/>
+                <field name="state" widget="badge" decoration-danger="state == 'expired'"
+                       decoration-warning="state == 'soon'" decoration-success="state == 'valid'"/>
+                <field name="notify" optional="show"/>
+                <field name="notified_on" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="axs_purchase_document_form" model="ir.ui.view">
+        <field name="name">axs.purchase.document.form</field>
+        <field name="model">axs.purchase.document</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_preview" type="object" string="Open File" icon="fa-eye" invisible="not file"/>
+                    <button name="action_send_notification" type="object" string="Send Expiry Notice Now"
+                            invisible="not notify"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Certificate of origin"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="order_id"/>
+                            <field name="partner_id"/>
+                            <field name="file" filename="file_name"/>
+                            <field name="file_name" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="expiry_date"/>
+                            <field name="state"/>
+                            <field name="notify"/>
+                            <field name="notify_user_ids" widget="many2many_tags" invisible="not notify"/>
+                            <field name="notify_vendor" invisible="not notify"/>
+                            <field name="notified_on" invisible="not notified_on"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="axs_purchase_document_search" model="ir.ui.view">
+        <field name="name">axs.purchase.document.search</field>
+        <field name="model">axs.purchase.document</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <filter string="With Notification" name="notify" domain="[('notify', '=', True)]"/>
+                <filter string="Expiry Date" name="expiry" date="expiry_date"/>
+                <group>
+                    <filter string="Purchase Order" name="group_order" context="{'group_by': 'order_id'}"/>
+                    <filter string="Vendor" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_axs_purchase_document" model="ir.actions.act_window">
+        <field name="name">Purchase Documents</field>
+        <field name="res_model">axs.purchase.document</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No purchase document yet</p>
+            <p>Attach certificates, contracts or quotes to purchase orders and get an email before they expire.</p>
+        </field>
+    </record>
+
+    <!-- import and whatsapp from the menu -->
+    <record id="action_axs_import_orders" model="ir.actions.act_window">
+        <field name="name">Import Purchase Orders</field>
+        <field name="res_model">axs.purchase.import.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_import_type': 'orders'}</field>
+    </record>
+    <record id="action_axs_import_checklists" model="ir.actions.act_window">
+        <field name="name">Import Checklist Items</field>
+        <field name="res_model">axs.purchase.import.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_import_type': 'checklists'}</field>
+    </record>
+    <record id="action_axs_whatsapp_quick" model="ir.actions.act_window">
+        <field name="name">WhatsApp Message</field>
+        <field name="res_model">axs.purchase.whatsapp.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_axs_purchase_documents" name="Documents" parent="purchase.menu_procurement_management"
+              action="action_axs_purchase_document" sequence="30" groups="axs_purchase_tools.group_axs_po_document"/>
+    <menuitem id="menu_axs_import_orders" name="Import Orders" parent="purchase.menu_procurement_management"
+              action="action_axs_import_orders" sequence="40" groups="axs_purchase_tools.group_axs_po_import"/>
+    <menuitem id="menu_axs_whatsapp_quick" name="WhatsApp Message" parent="purchase.menu_procurement_management"
+              action="action_axs_whatsapp_quick" sequence="50" groups="axs_purchase_tools.group_axs_po_whatsapp"/>
+
+    <menuitem id="menu_axs_purchase_tools_config" name="Purchase Tools" parent="purchase.menu_purchase_config"
+              sequence="40" groups="purchase.group_purchase_manager"/>
+    <menuitem id="menu_axs_purchase_tag" name="Tags" parent="menu_axs_purchase_tools_config"
+              action="action_axs_purchase_tag" sequence="10"/>
+    <menuitem id="menu_axs_purchase_template" name="Purchase Templates" parent="menu_axs_purchase_tools_config"
+              action="action_axs_purchase_template" sequence="20"/>
+    <menuitem id="menu_axs_purchase_checklist" name="Checklist Items" parent="menu_axs_purchase_tools_config"
+              action="action_axs_purchase_checklist" sequence="30"/>
+    <menuitem id="menu_axs_purchase_checklist_template" name="Checklist Templates"
+              parent="menu_axs_purchase_tools_config" action="action_axs_purchase_checklist_template" sequence="40"/>
+    <menuitem id="menu_axs_import_checklists" name="Import Checklist Items" parent="menu_axs_purchase_tools_config"
+              action="action_axs_import_checklists" sequence="45"/>
+    <menuitem id="menu_axs_purchase_report_template" name="Report Templates" parent="menu_axs_purchase_tools_config"
+              action="action_axs_purchase_report_template" sequence="50"/>
+    <menuitem id="menu_axs_purchase_custom_field" name="Custom Fields" parent="menu_axs_purchase_tools_config"
+              action="action_axs_purchase_custom_field" sequence="60"
+              groups="axs_purchase_tools.group_axs_po_custom_fields"/>
+    <menuitem id="menu_axs_purchase_custom_tab" name="Custom Tabs" parent="menu_axs_purchase_tools_config"
+              action="action_axs_purchase_custom_tab" sequence="70"
+              groups="axs_purchase_tools.group_axs_po_custom_fields"/>
+</odoo>
